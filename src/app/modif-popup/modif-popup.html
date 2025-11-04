@@ -1,0 +1,38 @@
+@if (isVisible) {
+    <div class="popup">
+        <div class="popup-content">
+            <span class="close" (click)="hide()">×</span>
+            <div>
+                <span>{{expression.id === -1 ? "Modifier une expression" : "Nouvelle expression"}}</span>
+                <form (ngSubmit)="onSubmit()" #userForm="ngForm">
+                    <div class="form-group">
+                        <label for="name">Nom :</label>
+                        <input
+                            type="text"
+                            id="text"
+                            name="text"
+                            [(ngModel)]="expression.text"
+                            required
+                            class="form-control"
+                            placeholder="Entrez votre nom">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email :</label>
+                        <input
+                            type="text"
+                            id="autho"
+                            name="author"
+                            [(ngModel)]="expression.author"
+                            required
+                            class="form-control"
+                            placeholder="Entrez votre email">
+                    </div>
+                    <div class="footer">
+                        <button type="button" (click)="hide()" class="btn-secondary">Annuler</button>
+                        <button type="submit" [disabled]="!userForm.valid" class="btn-primary">Valider</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+}

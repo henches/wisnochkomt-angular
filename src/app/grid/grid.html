@@ -1,0 +1,20 @@
+<table>
+  <thead>
+    <tr>
+      <th>id</th>
+      <th>expression</th> 
+      <th>contexte</th>
+      <th>auteur</th> 
+    </tr>
+  </thead>
+  @for (elt of wnkList; track elt.id) {
+    <tbody>
+      <tr (click)="onItemClick(elt.id)">
+        <td>{{ elt.id }}</td>
+        <td>{{ elt.text }}</td> 
+        <td>{{ elt.info }}</td> 
+        <td>{{ elt.author }}</td>
+      </tr>
+    </tbody>
+  }
+</table>
